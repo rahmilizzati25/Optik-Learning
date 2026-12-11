@@ -1,0 +1,407 @@
+/* Gaya modul dibatasi di dalam .om-modul agar tidak mengubah halaman lain. */
+.om-modul {
+   --bg: #f5f8fc;
+   --card: #ffffff;
+   --ink: #17283b;
+   --muted: #5a6b7d;
+   --line: #d9e2ec;
+   --accent: #1e6dc2;
+   --accent-dark: #124a82;
+   --accent-soft: #eaf3fb;
+ 
+   --catatan-bg: #fef9e7;
+   --catatan-bd: #f4d03f;
+   --info-bg: #eaf2f8;
+   --info-bd: #1e6dc2;
+   --tips-bg: #eafaf1;
+   --tips-bd: #1e8449;
+   --peringatan-bg: #fdedec;
+   --peringatan-bd: #c0392b;
+ 
+   --ok: #1e8449;
+   --sedang: #856306;
+   --sulit: #b03a2e;
+   --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+   --radius: 14px;
+   --on-accent: #ffffff;
+ }
+ 
+ .om-modul,
+ .om-modul * {
+   box-sizing: border-box;
+ }
+ 
+ .om-modul {
+   padding: 4px 0;
+   color: var(--ink);
+   background: var(--bg);
+   font-family: var(--font);
+   line-height: 1.65;
+ }
+ 
+ .om-modul .layout {
+   display: flex;
+   max-width: 1180px;
+   gap: 28px;
+   margin: 0 auto;
+   padding: 24px 16px 48px;
+ }
+ 
+ .om-modul .toc {
+   position: sticky;
+   top: 88px;
+   flex: 0 0 250px;
+   align-self: flex-start;
+   max-height: calc(100vh - 104px);
+   overflow: auto;
+   padding: 14px;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--card);
+   box-shadow: 0 10px 28px rgb(16 42 67 / 6%);
+ }
+ 
+ .om-modul .toc-judul {
+   margin-bottom: 8px;
+   color: var(--accent-dark);
+   font-weight: 750;
+ }
+ 
+ .om-modul .toc a {
+   display: block;
+   padding: 8px 10px;
+   border-radius: 9px;
+   color: var(--ink);
+   font-size: 0.9rem;
+   line-height: 1.45;
+   text-decoration: none;
+   transition: color 140ms ease, background 140ms ease;
+ }
+ 
+ .om-modul .toc a:hover,
+ .om-modul .toc a.aktif {
+   color: var(--accent-dark);
+   background: var(--accent-soft);
+ }
+ 
+ .om-modul .toc a.aktif {
+   font-weight: 700;
+ }
+ 
+ .om-modul .isi {
+   flex: 1;
+   min-width: 0;
+ }
+ 
+ .om-modul h1 {
+   margin: 0.2rem 0;
+   color: var(--ink);
+   font-size: clamp(1.6rem, 3vw, 2rem);
+   letter-spacing: -0.035em;
+   line-height: 1.2;
+ }
+ 
+ .om-modul .sub {
+   margin: 0 0 18px;
+   color: var(--muted);
+ }
+ 
+ .om-modul .bab {
+   margin: 18px 0;
+   padding: clamp(18px, 3vw, 26px);
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--card);
+   box-shadow: 0 8px 24px rgb(16 42 67 / 5%);
+ }
+ 
+ .om-modul .bab h2 {
+   margin: 0.1rem 0 0.8rem;
+   color: var(--accent-dark);
+   font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+   letter-spacing: -0.025em;
+   line-height: 1.3;
+ }
+ 
+ .om-modul .bab h3 {
+   margin: 1.5rem 0 0.45rem;
+   color: var(--accent-dark);
+   font-size: 1.1rem;
+   letter-spacing: -0.015em;
+ }
+ 
+ .om-modul p {
+   margin: 0.6rem 0;
+ }
+ 
+ .om-modul .kecil {
+   color: var(--muted);
+   font-size: 0.86rem;
+ }
+ 
+ .om-modul ul {
+   padding-left: 1.35rem;
+ }
+ 
+ .om-modul li {
+   margin: 0.3rem 0;
+ }
+ 
+ .om-modul figure {
+   margin: 18px 0;
+   text-align: center;
+ }
+ 
+ .om-modul figure img {
+   max-width: 100%;
+   height: auto;
+   border: 1px solid var(--line);
+   border-radius: 12px;
+   background: #ffffff;
+ }
+ 
+ .om-modul figcaption {
+   margin-top: 7px;
+   color: var(--muted);
+   font-size: 0.86rem;
+ }
+ 
+ .om-modul .tabel-wrap {
+   margin: 16px 0;
+   overflow-x: auto;
+   border: 1px solid var(--line);
+   border-radius: 10px;
+   background: var(--card);
+ }
+ 
+ .om-modul table {
+   width: 100%;
+   border-collapse: collapse;
+   background: var(--card);
+   font-size: 0.92rem;
+ }
+ 
+ .om-modul th,
+ .om-modul td {
+   padding: 10px 12px;
+   border: 1px solid var(--line);
+   text-align: left;
+   vertical-align: top;
+ }
+ 
+ .om-modul thead th {
+   color: var(--on-accent);
+   background: var(--accent-dark);
+   font-weight: 700;
+ }
+ 
+ .om-modul tbody tr:nth-child(even) {
+   background: var(--accent-soft);
+ }
+ 
+ .om-modul .form-resep th,
+ .om-modul .form-resep td {
+   text-align: center;
+   vertical-align: middle;
+ }
+ 
+ .om-modul .form-resep tbody th,
+ .om-modul .form-resep thead th {
+   color: var(--accent-dark);
+   background: var(--accent-soft);
+ }
+ 
+ .om-modul .kotak {
+   margin: 16px 0;
+   padding: 12px 15px;
+   border-left: 5px solid;
+   border-radius: 10px;
+ }
+ 
+ .om-modul .kotak strong {
+   display: block;
+   margin-bottom: 4px;
+ }
+ 
+ .om-modul .kotak.catatan {
+   border-color: var(--catatan-bd);
+   background: var(--catatan-bg);
+ }
+ 
+ .om-modul .kotak.info {
+   border-color: var(--info-bd);
+   background: var(--info-bg);
+ }
+ 
+ .om-modul .kotak.tips {
+   border-color: var(--tips-bd);
+   background: var(--tips-bg);
+ }
+ 
+ .om-modul .kotak.peringatan {
+   border-color: var(--peringatan-bd);
+   background: var(--peringatan-bg);
+ }
+ 
+ .om-modul details.soal {
+   margin: 12px 0;
+   padding: 11px 14px;
+   border: 1px solid var(--line);
+   border-radius: 10px;
+   background: var(--card);
+   box-shadow: 0 4px 14px rgb(16 42 67 / 3%);
+ }
+ 
+ .om-modul details.soal summary {
+   cursor: pointer;
+   font-weight: 650;
+ }
+ 
+ .om-modul details.soal summary:focus-visible,
+ .om-modul .toc a:focus-visible,
+ .om-modul button:focus-visible {
+   outline: 3px solid rgb(30 109 194 / 42%);
+   outline-offset: 3px;
+ }
+ 
+ .om-modul .no {
+   color: var(--accent-dark);
+ }
+ 
+ .om-modul .lv {
+   padding: 2px 9px;
+   border-radius: 999px;
+   background: var(--accent-soft);
+   font-size: 0.75rem;
+ }
+ 
+ .om-modul .lv.mudah {
+   color: var(--ok);
+ }
+ 
+ .om-modul .lv.sedang {
+   color: var(--sedang);
+ }
+ 
+ .om-modul .lv.sulit {
+   color: var(--sulit);
+ }
+ 
+ .om-modul .opsi {
+   margin: 0.5rem 0 0.5rem 1.4rem;
+ }
+ 
+ .om-modul .jawab {
+   margin-top: 10px;
+   padding: 10px 13px;
+   border-radius: 9px;
+   background: var(--tips-bg);
+ }
+ 
+ .om-modul .nav-bab {
+   display: flex;
+   justify-content: space-between;
+   gap: 10px;
+   margin-top: 16px;
+ }
+ 
+ .om-modul .nav-bab button {
+   min-height: 42px;
+   padding: 9px 15px;
+   border: 1px solid var(--line);
+   border-radius: 9px;
+   color: var(--ink);
+   background: var(--card);
+   font: inherit;
+   cursor: pointer;
+   transition:
+     background 140ms ease,
+     border-color 140ms ease,
+     transform 140ms ease;
+ }
+ 
+ .om-modul .nav-bab button:not(:disabled):hover {
+   transform: translateY(-1px);
+   border-color: var(--accent);
+   background: var(--accent-soft);
+ }
+ 
+ .om-modul .nav-bab button:disabled {
+   opacity: 0.45;
+   cursor: default;
+ }
+ 
+ @media (max-width: 860px) {
+   .om-modul .layout {
+     flex-direction: column;
+     gap: 16px;
+     padding: 16px;
+   }
+ 
+   .om-modul .toc {
+     position: static;
+     flex: none;
+     width: 100%;
+     max-height: 220px;
+   }
+ }
+ 
+ @media (max-width: 520px) {
+   .om-modul .layout {
+     padding: 12px;
+   }
+ 
+   .om-modul .bab {
+     padding: 16px;
+   }
+ 
+   .om-modul .tabel-wrap {
+     margin-right: -2px;
+     margin-left: -2px;
+   }
+ 
+   .om-modul table {
+     font-size: 0.84rem;
+   }
+ 
+   .om-modul th,
+   .om-modul td {
+     padding: 8px;
+   }
+ 
+   .om-modul .nav-bab button {
+     padding: 8px 11px;
+     font-size: 0.9rem;
+   }
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+   .om-modul *,
+   .om-modul *::before,
+   .om-modul *::after {
+     scroll-behavior: auto !important;
+     animation-duration: 0.01ms !important;
+     transition-duration: 0.01ms !important;
+   }
+ }
+ 
+ @media print {
+   .om-modul .toc,
+   .om-modul .nav-bab {
+     display: none;
+   }
+ 
+   .om-modul .layout {
+     display: block;
+   }
+ 
+   .om-modul .bab {
+     border: 0;
+     padding: 0;
+     box-shadow: none;
+   }
+ 
+   .om-modul details.soal {
+     break-inside: avoid;
+   }
+ }

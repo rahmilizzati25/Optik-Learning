@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Soal Optik: SPH, CYL, dan Pemilihan Lensa</title>
+<meta name="description" content="Latihan soal optik: transposisi, SE, memilih indeks, stok precal atau Rx, decentration, MBS, tebal lensa, prisma, dan kasus lengkap, dengan pembahasan langkah demi langkah.">
+<style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f8fc;
+      --card: #ffffff;
+      --ink: #17283b;
+      --muted: #5a6b7d;
+      --line: #d9e2ec;
+      --accent: #1e6dc2;
+      --accent-soft: #eaf3fb;
+      --ok: #1e8449;
+      --ok-bg: #eafaf1;
+      --bad: #b03a2e;
+      --bad-bg: #fdedec;
+      --warn-bg: #fef9e7;
+      --warn: #856306;
+    }
+    
+    *{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3rem 0}
+.sub{color:var(--muted);margin:0 0 12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+select,button,input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.score{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--muted)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.prog>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;margin-bottom:8px}
+.tag{background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px}
+.lvl-mudah{color:var(--ok)}.lvl-sedang{color:var(--warn)}.lvl-sulit{color:var(--bad)}
+.q{font-weight:600;margin:.2rem 0 .6rem}
+.note{font-size:.85rem;background:var(--warn-bg);border-left:3px solid var(--warn);padding:6px 10px;border-radius:6px;margin:6px 0 10px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);display:none}
+.exp.show{display:block}
+.exp h4{margin:.2rem 0}.exp ol{margin:.3rem 0 .6rem 1.2rem;padding:0}
+.ans{font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hint{color:var(--muted);font-size:.85rem}
+footer{color:var(--muted);font-size:.8rem;margin:24px 0}
+</style>
+</head>
+<body>
+<script src="../assets/js/nav.js"></script>
+<div class="wrap">
+<h1>Bank Soal Optik</h1>
+<p class="sub">Kombinasi SPH dan CYL, pemilihan lensa, faset, dan kasus lapangan. Setiap soal punya jawaban, langkah hitung, dan alasan.</p>
+<div class="bar">
+<div class="filters">
+<select id="fTopik" aria-label="Topik"></select>
+<select id="fLevel" aria-label="Tingkat"><option value="">Semua tingkat</option><option>mudah</option><option>sedang</option><option>sulit</option></select>
+<button id="bShuffle">Acak urutan</button>
+<button id="bReset">Ulangi dari awal</button>
+</div>
+<div class="score"><span>Dijawab: <b id="sDone">0</b>/<b id="sTotal">0</b></span><span>Benar: <b id="sOk">0</b></span><span>Akurasi: <b id="sAcc">-</b></span></div>
+<div class="prog"><i id="pBar"></i></div>
+</div>
+<div id="list"></div>
+<footer>Materi untuk pembelajaran dan informasi umum. Tabel stok pada soal adalah contoh ilustrasi, bukan data resmi merek lensa mana pun. Jangan dipakai untuk mendiagnosis atau mengubah resep.</footer>
+</div>
+<script>
+function start(SOAL){
+var state={}; // id -> {done:bool, ok:bool}
+var order=SOAL.map(function(q){return q.id});
+var topik=[];SOAL.forEach(function(q){if(topik.indexOf(q.topik)<0)topik.push(q.topik)});
+var fT=document.getElementById("fTopik"),fL=document.getElementById("fLevel"),list=document.getElementById("list");
+fT.innerHTML='<option value="">Semua topik ('+SOAL.length+' soal)</option>'+topik.map(function(t){var n=SOAL.filter(function(q){return q.topik===t}).length;return '<option value="'+t.replace(/"/g,"&quot;")+'">'+t+' ('+n+')</option>'}).join("");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function byId(id){return SOAL.filter(function(q){return q.id===id})[0]}
+function visible(){return order.map(byId).filter(function(q){return (!fT.value||q.topik===fT.value)&&(!fL.value||q.level===fL.value)})}
+function updateScore(){var v=visible(),done=0,ok=0;v.forEach(function(q){var s=state[q.id];if(s&&s.done){done++;if(s.ok)ok++}});
+document.getElementById("sTotal").textContent=v.length;document.getElementById("sDone").textContent=done;document.getElementById("sOk").textContent=ok;
+document.getElementById("sAcc").textContent=done?Math.round(ok/done*100)+"%":"-";document.getElementById("pBar").style.width=(v.length?done/v.length*100:0)+"%"}
+function explain(q){var h='<div class="exp show"><div class="ans">Jawaban: '+esc(q.jawaban)+'</div><h4>Cara menghitung / menentukan</h4><ol>'+q.langkah.map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ol><h4>Alasan</h4><div>'+esc(q.alasan)+'</div></div>';return h}
+function render(){
+var v=visible();list.innerHTML="";
+if(!v.length){list.innerHTML='<p class="hint">Tidak ada soal untuk filter ini.</p>';updateScore();return}
+v.forEach(function(q,i){
+var c=document.createElement("div");c.className="card";c.id="q"+q.id;
+var h='<div class="meta"><span class="tag">'+esc(q.topik)+'</span><span class="lvl-'+q.level+'">'+q.level+'</span><span class="hint">Soal '+(i+1)+' dari '+v.length+'</span></div><div class="q">'+esc(q.soal)+'</div>';
+if(q.catatan)h+='<div class="note">'+esc(q.catatan)+'</div>';
+if(q.tipe==="pilihan"){h+=q.opsi.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+"ABCD"[k]+". "+esc(o)+'</button>'}).join("")}
+else{h+='<input type="text" class="own" placeholder="Tulis jawaban Anda (opsional)" style="width:100%;margin-bottom:8px"><div class="row"><button class="primary show">Lihat jawaban dan cara</button></div><div class="self row" style="display:none"><button class="yes">Saya benar</button><button class="no">Perlu diulang</button></div>'}
+h+='<div class="slot"></div>';c.innerHTML=h;list.appendChild(c);
+var s=state[q.id];
+if(q.tipe==="pilihan"){
+ var btns=c.querySelectorAll(".opt");
+ function lock(sel){btns.forEach(function(b,k){b.disabled=true;if(k===q.benar)b.classList.add("ok");else if(k===sel)b.classList.add("bad")});c.querySelector(".slot").innerHTML=explain(q)}
+ if(s&&s.done)lock(s.sel);
+ btns.forEach(function(b){b.addEventListener("click",function(){if(state[q.id]&&state[q.id].done)return;var k=+b.dataset.k;state[q.id]={done:true,ok:k===q.benar,sel:k};lock(k);updateScore()})});
+}else{
+ var sh=c.querySelector(".show"),self=c.querySelector(".self");
+ function showA(){c.querySelector(".slot").innerHTML=explain(q);sh.style.display="none";if(!(state[q.id]&&state[q.id].done))self.style.display="flex"}
+ if(s&&s.done){showA();self.style.display="none"}
+ sh.addEventListener("click",showA);
+ c.querySelector(".yes").addEventListener("click",function(){state[q.id]={done:true,ok:true};self.style.display="none";updateScore()});
+ c.querySelector(".no").addEventListener("click",function(){state[q.id]={done:true,ok:false};self.style.display="none";updateScore()});
+}
+});
+updateScore()}
+fT.addEventListener("change",render);fL.addEventListener("change",render);
+document.getElementById("bShuffle").addEventListener("click",function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}render()});
+document.getElementById("bReset").addEventListener("click",function(){state={};order=SOAL.map(function(q){return q.id});render()});
+render();}
+fetch("../data/soal/bank-soal.json").then(function(r){return r.json()}).then(function(d){start(d.soal)}).catch(function(e){document.getElementById("list").innerHTML="<p>Gagal memuat bank soal. Buka lewat server (Live Server atau Netlify).</p>"});
+</script>
+</body>
+</html>

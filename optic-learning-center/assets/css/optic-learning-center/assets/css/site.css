@@ -1,0 +1,316 @@
+:root {
+    color-scheme: light;
+    --smec-blue: #1e6dc2;
+    --smec-blue-dark: #124a82;
+    --smec-blue-soft: #eaf3fb;
+    --smec-aqua: #f3fcf9;
+    --ink: #17283b;
+    --muted: #5a6b7d;
+    --line: #d9e2ec;
+    --paper: #ffffff;
+    --background: #f5f8fc;
+    --shadow: 0 10px 28px rgb(16 42 67 / 8%);
+    --radius: 14px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background: var(--background);
+    line-height: 1.6;
+  }
+  
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+  
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid rgb(30 109 194 / 42%);
+    outline-offset: 3px;
+  }
+  
+  /* Header bersama */
+  .site-header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px max(24px, calc((100vw - 1180px) / 2));
+    border-bottom: 1px solid rgb(217 226 236 / 85%);
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 4px 18px rgb(16 42 67 / 4%);
+    backdrop-filter: blur(14px);
+  }
+  
+  .brand {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  
+  .lens-logo {
+    position: relative;
+    display: flex;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, var(--smec-blue), var(--smec-blue-dark));
+    box-shadow: 0 6px 16px rgb(30 109 194 / 20%);
+  }
+  
+  .lens-logo-eye {
+    display: block;
+    width: 16px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 9%);
+  }
+  
+  .lens-logo-eye-left {
+    transform: rotate(-8deg);
+  }
+  
+  .lens-logo-eye-right {
+    transform: rotate(8deg);
+  }
+  
+  .brand-copy strong,
+  .brand-copy small {
+    display: block;
+  }
+  
+  .brand-copy strong {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  
+  .brand-copy small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .site-nav-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: #536477;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color 140ms ease, background 140ms ease;
+  }
+  
+  .site-nav-link:hover,
+  .site-nav-link.on {
+    color: var(--smec-blue-dark);
+    background: var(--smec-blue-soft);
+  }
+  
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    cursor: pointer;
+  }
+  
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: var(--smec-blue-dark);
+  }
+  
+  /* Beranda */
+  .home {
+    width: min(100% - 40px, 1120px);
+    margin: 0 auto;
+    padding: 30px 0 48px;
+  }
+  
+  .home h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(30px, 4vw, 40px);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+  
+  .home .sub {
+    max-width: 720px;
+    margin: 12px 0 24px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  
+  .cards a {
+    display: block;
+    min-height: 132px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    background: var(--paper);
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgb(16 42 67 / 3%);
+    transition:
+      transform 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  
+  .cards a:hover {
+    transform: translateY(-3px);
+    border-color: #b6d2ed;
+    box-shadow: var(--shadow);
+  }
+  
+  .cards b {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--smec-blue);
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  
+  .cards span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  
+  /* Navigasi untuk layar kecil */
+  @media (max-width: 760px) {
+    .site-header {
+      min-height: 66px;
+      padding: 9px 16px;
+    }
+  
+    .menu-toggle {
+      display: block;
+      flex: 0 0 auto;
+    }
+  
+    .site-nav {
+      position: absolute;
+      top: calc(100% + 1px);
+      right: 0;
+      left: 0;
+      display: none;
+      align-items: stretch;
+      padding: 10px 16px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 12px 20px rgb(16 42 67 / 9%);
+    }
+  
+    .site-nav.open {
+      display: grid;
+    }
+  
+    .site-nav-link {
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+  
+    .home {
+      width: min(100% - 32px, 560px);
+      padding-top: 24px;
+    }
+  
+    .home .sub {
+      font-size: 14px;
+    }
+  }
+  
+  @media (max-width: 420px) {
+    .brand {
+      gap: 9px;
+    }
+  
+    .lens-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+  
+    .lens-logo-eye {
+      width: 14px;
+      height: 19px;
+    }
+  
+    .brand-copy strong {
+      font-size: 12px;
+    }
+  
+    .brand-copy small {
+      font-size: 10px;
+    }
+  
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+  
+    .cards a {
+      min-height: auto;
+      padding: 17px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }

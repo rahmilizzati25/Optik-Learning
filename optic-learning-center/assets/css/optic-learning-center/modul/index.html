@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Belajar | Optic Learning Center</title><link rel="stylesheet" href="../assets/css/modul.css"></head>
+<body style="margin:0"><script src="../assets/js/nav.js"></script>
+<div id="pilih" style="max-width:1180px;margin:0 auto;padding:12px 16px;font-family:system-ui,sans-serif"></div>
+<div id="modul">Memuat modul…</div>
+<script src="../assets/js/modul-renderer.js"></script>
+<script>
+/* Daftar modul dibaca dari data/modul/manifest.json (dibuat otomatis oleh tools/buat-manifest.mjs).
+   Pilih modul lewat ?m=id-folder, contoh modul/?m=faset */
+var base="../data/modul/";
+fetch(base+"manifest.json").then(function(r){return r.json()}).then(function(m){
+ var id=new URLSearchParams(location.search).get("m")||m.modul[0].id;
+ var cur=m.modul.filter(function(x){return x.id===id})[0]||m.modul[0];
+ if(m.modul.length>1){document.getElementById("pilih").innerHTML="Modul: "+m.modul.map(function(x){return '<a href="?m='+x.id+'" style="margin-right:12px;'+(x.id===cur.id?"font-weight:700":"")+'">'+x.judul+'</a>'}).join("")}
+ OpticModul.mount(document.getElementById("modul"),"modul.json",{base:base+cur.id+"/"});
+}).catch(function(){document.getElementById("modul").innerHTML="<p style='padding:16px'>Gagal memuat daftar modul. Jalankan lewat Live Server atau Netlify.</p>"});
+</script></body></html>
