@@ -1,0 +1,270 @@
+{
+ "format": "katalog-lensa/1",
+ "dibuat": "2026-12-11",
+ "jumlah_produk": 6,
+ "semua_resmi": false,
+ "produk": [
+  {
+   "id": "CONTOH-SV-150",
+   "merek": "CONTOH",
+   "seri": "Seri A",
+   "nama": "Contoh SV 1.50",
+   "tipe": "SV",
+   "desain": "Spherical",
+   "indeks": 1.5,
+   "material": "CR-39",
+   "sph_min": -8,
+   "sph_max": 7,
+   "cyl_maks": 4,
+   "sc_min": -8,
+   "sc_max": 7,
+   "add_min": null,
+   "add_max": null,
+   "fitting_min": null,
+   "diameter": [
+    65,
+    70,
+    75
+   ],
+   "pasokan": "Stok & Rx",
+   "coating": [
+    "HC",
+    "AR"
+   ],
+   "harga": null,
+   "status_data": "Simulasi",
+   "sumber": "Contoh ilustrasi",
+   "catatan": "",
+   "stok": [
+    {
+     "cyl_dari": 0,
+     "cyl_sampai": 2,
+     "sph_min": -8,
+     "sph_max": 4,
+     "diameter": [
+      65,
+      70,
+      75
+     ]
+    },
+    {
+     "cyl_dari": 2.25,
+     "cyl_sampai": 4,
+     "sph_min": -6,
+     "sph_max": 2,
+     "diameter": [
+      65,
+      70,
+      75
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CONTOH-SV-160",
+   "merek": "CONTOH",
+   "seri": "Seri B",
+   "nama": "Contoh SV 1.60",
+   "tipe": "SV",
+   "desain": "Aspheric",
+   "indeks": 1.6,
+   "material": "Resin 1.60",
+   "sph_min": -10,
+   "sph_max": 6,
+   "cyl_maks": 4,
+   "sc_min": -12,
+   "sc_max": 6,
+   "add_min": null,
+   "add_max": null,
+   "fitting_min": null,
+   "diameter": [
+    65,
+    70,
+    75
+   ],
+   "pasokan": "Stok & Rx",
+   "coating": [
+    "HC",
+    "AR",
+    "BLUE"
+   ],
+   "harga": null,
+   "status_data": "Simulasi",
+   "sumber": "Contoh ilustrasi",
+   "catatan": "",
+   "stok": [
+    {
+     "cyl_dari": 0,
+     "cyl_sampai": 2,
+     "sph_min": -8,
+     "sph_max": 4,
+     "diameter": [
+      65,
+      70,
+      75
+     ]
+    },
+    {
+     "cyl_dari": 2.25,
+     "cyl_sampai": 4,
+     "sph_min": -6,
+     "sph_max": 2,
+     "diameter": [
+      70,
+      75
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CONTOH-SV-167",
+   "merek": "CONTOH",
+   "seri": "Seri C",
+   "nama": "Contoh SV 1.67",
+   "tipe": "SV",
+   "desain": "Aspheric",
+   "indeks": 1.67,
+   "material": "Resin 1.67",
+   "sph_min": -12,
+   "sph_max": 8,
+   "cyl_maks": 6,
+   "sc_min": -15,
+   "sc_max": 8,
+   "add_min": null,
+   "add_max": null,
+   "fitting_min": null,
+   "diameter": [
+    70,
+    75
+   ],
+   "pasokan": "Rx",
+   "coating": [
+    "HC",
+    "AR",
+    "BLUE"
+   ],
+   "harga": null,
+   "status_data": "Simulasi",
+   "sumber": "Contoh ilustrasi",
+   "catatan": "",
+   "stok": []
+  },
+  {
+   "id": "CONTOH-SV-174",
+   "merek": "CONTOH",
+   "seri": "Seri D",
+   "nama": "Contoh SV 1.74",
+   "tipe": "SV",
+   "desain": "Aspheric",
+   "indeks": 1.74,
+   "material": "Resin 1.74",
+   "sph_min": -16,
+   "sph_max": 8,
+   "cyl_maks": 4,
+   "sc_min": -18,
+   "sc_max": 8,
+   "add_min": null,
+   "add_max": null,
+   "fitting_min": null,
+   "diameter": [
+    75
+   ],
+   "pasokan": "Rx",
+   "coating": [
+    "HC",
+    "AR"
+   ],
+   "harga": null,
+   "status_data": "Simulasi",
+   "sumber": "Contoh ilustrasi",
+   "catatan": "",
+   "stok": []
+  },
+  {
+   "id": "CONTOH-BF-160",
+   "merek": "CONTOH",
+   "seri": "Seri B",
+   "nama": "Contoh Bifocal 1.60",
+   "tipe": "Bifocal",
+   "desain": "Flat top",
+   "indeks": 1.6,
+   "material": "Resin 1.60",
+   "sph_min": -8,
+   "sph_max": 6,
+   "cyl_maks": 4,
+   "sc_min": -10,
+   "sc_max": 6,
+   "add_min": 0.75,
+   "add_max": 3.5,
+   "fitting_min": null,
+   "diameter": [
+    70
+   ],
+   "pasokan": "Rx",
+   "coating": [
+    "HC"
+   ],
+   "harga": null,
+   "status_data": "Simulasi",
+   "sumber": "Contoh ilustrasi",
+   "catatan": "",
+   "stok": []
+  },
+  {
+   "id": "CONTOH-PR-160",
+   "merek": "CONTOH",
+   "seri": "Seri P",
+   "nama": "Contoh Progresif 1.60",
+   "tipe": "Progresif",
+   "desain": "Freeform",
+   "indeks": 1.6,
+   "material": "Resin 1.60",
+   "sph_min": -8,
+   "sph_max": 6,
+   "cyl_maks": 4,
+   "sc_min": -10,
+   "sc_max": 6,
+   "add_min": 0.75,
+   "add_max": 3.5,
+   "fitting_min": 17,
+   "diameter": [
+    70,
+    75
+   ],
+   "pasokan": "Rx",
+   "coating": [
+    "HC",
+    "AR",
+    "BLUE"
+   ],
+   "harga": null,
+   "status_data": "Simulasi",
+   "sumber": "Contoh ilustrasi",
+   "catatan": "",
+   "stok": []
+  }
+ ],
+ "coating": [
+  {
+   "kode": "HC",
+   "nama": "Hard Coat",
+   "fitur": "Anti gores",
+   "untuk_seri": [],
+   "catatan": ""
+  },
+  {
+   "kode": "AR",
+   "nama": "Anti-Reflective",
+   "fitur": "Mengurangi pantulan",
+   "untuk_seri": [],
+   "catatan": ""
+  },
+  {
+   "kode": "BLUE",
+   "nama": "Blue Control",
+   "fitur": "Menyaring sebagian cahaya biru",
+   "untuk_seri": [],
+   "catatan": ""
+  }
+ ]
+}

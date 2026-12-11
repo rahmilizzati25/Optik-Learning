@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importer Katalog Lensa</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#17283b;--muted:#5a6b7d;--line:#d9e2ec;--accent:#2563a8;--ok:#1e8449;--bad:#b03a2e;--warn:#9a7d0a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a26;--card:#17263a;--ink:#e8eef5;--muted:#9fb0c3;--line:#2a3d55;--accent:#6aa9ea;--ok:#58d68d;--bad:#ec7063;--warn:#f4d03f}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3rem 0}.sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+#drop{border:2px dashed var(--accent);border-radius:12px;padding:28px;text-align:center;cursor:pointer}
+#drop.over{background:rgba(37,99,168,.1)}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+ul.msg{padding-left:1.2rem}.err li{color:var(--bad)}.wrn li{color:var(--warn)}.okt{color:var(--ok);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border:1px solid var(--line);padding:5px 7px;text-align:left}th{background:var(--accent);color:#fff}
+.scroll{overflow:auto}
+</style></head><body><script src="../assets/js/nav.js"></script><div class="wrap">
+<h1>Importer Katalog Lensa</h1>
+<p class="sub">Unggah file Excel (template-katalog-lensa.xlsx) atau CSV. Data diperiksa di browser Anda, tidak dikirim ke mana pun. Hasilnya berupa katalog.json. Simpan hasilnya ke data/katalog/katalog.json.</p>
+<div class="card"><div id="drop">Klik di sini atau seret file .xlsx / .csv ke sini<input id="file" type="file" accept=".xlsx,.xls,.csv" hidden></div></div>
+<div class="card" id="hasil" style="display:none">
+<div id="ringkas"></div><h3>Kesalahan (harus diperbaiki)</h3><ul class="msg err" id="err"></ul><h3>Peringatan</h3><ul class="msg wrn" id="wrn"></ul>
+<p><button id="unduh" disabled>Unduh katalog.json</button></p>
+<h3>Pratinjau produk</h3><div class="scroll"><table id="prev"></table></div></div>
+<script src="../assets/js/xlsx.full.min.js"></script>
+<script>
+var TIPE=["SV","Bifocal","Progresif"],PASOK=["Stok","Rx","Stok & Rx"];
+var out=null;
+function num(v){if(v===null||v===undefined||v==="")return null;if(typeof v==="number")return v;var n=parseFloat(String(v).replace(",","."));return isNaN(n)?NaN:n}
+function lst(v){return v===null||v===undefined||v===""?[]:String(v).split(";").map(function(x){return x.trim()}).filter(Boolean)}
+function rows(wb,name){var ws=wb.Sheets[name];if(!ws)return null;var r=XLSX.utils.sheet_to_json(ws,{defval:null,raw:true});return r.map(function(o){var n={};Object.keys(o).forEach(function(k){n[String(k).trim().toLowerCase()]=(typeof o[k]==="string"?o[k].trim():o[k])});return n})}
+function proses(wb){
+ var E=[],W=[];var P=rows(wb,"Produk"),S=rows(wb,"Stok")||[],C=rows(wb,"Coating")||[];
+ if(!P){E.push('Sheet "Produk" tidak ditemukan. Gunakan template-katalog-lensa.xlsx.');return {E:E,W:W,data:null}}
+ var ids={},produk=[];
+ var coat=C.filter(function(c){return c.kode}).map(function(c){return {kode:String(c.kode),nama:c.nama||"",fitur:c.fitur||"",untuk_seri:lst(c.untuk_seri),catatan:c.catatan||""}});
+ var kodeC={};coat.forEach(function(c){kodeC[c.kode]=1});
+ P.forEach(function(r,i){
+  var L="Produk baris "+(i+2)+": ";if(!r.id&&!r.nama)return;
+  if(!r.id){E.push(L+"kolom id kosong");return}
+  var id=String(r.id);if(/\s/.test(id))E.push(L+'id "'+id+'" tidak boleh mengandung spasi');
+  if(ids[id])E.push(L+'id "'+id+'" ganda');ids[id]=1;
+  if(!r.nama)E.push(L+"nama kosong");
+  if(TIPE.indexOf(r.tipe)<0)E.push(L+'tipe harus salah satu dari '+TIPE.join(", "));
+  var f={};["indeks","sph_min","sph_max","cyl_maks","sc_min","sc_max","add_min","add_max","fitting_min","harga"].forEach(function(k){f[k]=num(r[k]);if(Number.isNaN(f[k])){E.push(L+'kolom '+k+' bukan angka ("'+r[k]+'")');f[k]=null}});
+  if(f.indeks===null||f.indeks<1.4||f.indeks>2.0)E.push(L+"indeks harus angka 1.40 sampai 2.00");
+  if(f.sph_min===null||f.sph_max===null)E.push(L+"sph_min dan sph_max wajib diisi");else if(f.sph_min>f.sph_max)E.push(L+"sph_min lebih besar dari sph_max (tulis -10 sebagai sph_min dan +6 sebagai sph_max)");
+  if(f.cyl_maks!==null&&f.cyl_maks<0)E.push(L+"cyl_maks harus positif (nilai absolut)");
+  if(f.cyl_maks===null)W.push(L+"cyl_maks kosong, batas silinder tidak akan dicek");
+  if(f.sc_min!==null&&f.sc_max!==null&&f.sc_min>f.sc_max)E.push(L+"sc_min lebih besar dari sc_max");
+  if(r.tipe!=="SV"){if(f.add_min===null||f.add_max===null)E.push(L+"tipe "+r.tipe+" wajib punya add_min dan add_max");else if(f.add_min>f.add_max)E.push(L+"add_min lebih besar dari add_max")}
+  if(r.tipe==="Progresif"&&f.fitting_min===null)W.push(L+"fitting_min kosong untuk progresif");
+  if(r.pasokan&&PASOK.indexOf(r.pasokan)<0)E.push(L+'pasokan harus salah satu dari '+PASOK.join(", "));
+  var dia=lst(r.diameter).map(Number);if(dia.some(isNaN))E.push(L+"diameter harus angka dipisah titik koma, contoh 65;70;75");
+  var co=lst(r.coating);co.forEach(function(k){if(!kodeC[k])W.push(L+'kode coating "'+k+'" tidak ada di sheet Coating')});
+  var st=r.status_data||"Simulasi";if(["Resmi","Simulasi"].indexOf(st)<0)E.push(L+"status_data harus Resmi atau Simulasi");
+  if(st==="Resmi"&&!r.sumber)W.push(L+"data Resmi sebaiknya mengisi kolom sumber (katalog, halaman, tanggal)");
+  produk.push({id:id,merek:r.merek||"",seri:r.seri||"",nama:r.nama||"",tipe:r.tipe,desain:r.desain||"",indeks:f.indeks,material:r.material||"",
+   sph_min:f.sph_min,sph_max:f.sph_max,cyl_maks:f.cyl_maks,sc_min:f.sc_min,sc_max:f.sc_max,add_min:f.add_min,add_max:f.add_max,fitting_min:f.fitting_min,
+   diameter:dia,pasokan:r.pasokan||"Rx",coating:co,harga:f.harga,status_data:st,sumber:r.sumber||"",catatan:r.catatan||"",stok:[]});
+ });
+ var byId={};produk.forEach(function(p){byId[p.id]=p});
+ S.forEach(function(r,i){
+  var L="Stok baris "+(i+2)+": ";if(!r.produk_id)return;
+  var p=byId[String(r.produk_id)];if(!p){E.push(L+'produk_id "'+r.produk_id+'" tidak ada di sheet Produk');return}
+  var a=num(r.cyl_dari),b=num(r.cyl_sampai),c=num(r.sph_min),d=num(r.sph_max);
+  if([a,b,c,d].some(function(x){return x===null||Number.isNaN(x)})){E.push(L+"cyl_dari, cyl_sampai, sph_min, sph_max wajib angka");return}
+  if(a<0||b<0)E.push(L+"cyl_dari dan cyl_sampai harus positif");if(a>b)E.push(L+"cyl_dari lebih besar dari cyl_sampai");if(c>d)E.push(L+"sph_min lebih besar dari sph_max");
+  var dia=lst(r.diameter).map(Number);if(dia.some(isNaN))E.push(L+"diameter harus angka dipisah titik koma");
+  p.stok.push({cyl_dari:a,cyl_sampai:b,sph_min:c,sph_max:d,diameter:dia});
+ });
+ produk.forEach(function(p){if(/Stok/.test(p.pasokan)&&!p.stok.length)W.push('Produk "'+p.id+'" berpasokan Stok tetapi belum ada baris di sheet Stok')});
+ var sim=produk.filter(function(p){return p.status_data==="Simulasi"}).length;
+ if(sim)W.push(sim+" produk masih berstatus Simulasi. Ganti dengan data asli lalu ubah status_data menjadi Resmi.");
+ var data={format:"katalog-lensa/1",dibuat:new Date().toISOString().slice(0,10),jumlah_produk:produk.length,semua_resmi:sim===0&&produk.length>0,produk:produk,coating:coat};
+ return {E:E,W:W,data:data};
+}
+function tampil(res){
+ document.getElementById("hasil").style.display="block";
+ var el=function(i){return document.getElementById(i)};
+ el("err").innerHTML=res.E.length?res.E.map(function(x){return "<li>"+x+"</li>"}).join(""):'<li class="okt" style="list-style:none">Tidak ada kesalahan</li>';
+ el("wrn").innerHTML=res.W.length?res.W.map(function(x){return "<li>"+x+"</li>"}).join(""):'<li style="list-style:none">Tidak ada peringatan</li>';
+ var d=res.data;out=(res.E.length===0&&d)?d:null;el("unduh").disabled=!out;
+ el("ringkas").innerHTML=d?("<b>"+d.jumlah_produk+" produk</b>, "+d.produk.reduce(function(a,p){return a+p.stok.length},0)+" baris stok, "+d.coating.length+" coating."):"";
+ el("prev").innerHTML=d?"<tr><th>id</th><th>nama</th><th>tipe</th><th>indeks</th><th>SPH</th><th>CYL maks</th><th>pasokan</th><th>status</th></tr>"+d.produk.map(function(p){return "<tr><td>"+p.id+"</td><td>"+p.nama+"</td><td>"+p.tipe+"</td><td>"+p.indeks+"</td><td>"+p.sph_max+" s/d "+p.sph_min+"</td><td>"+(p.cyl_maks===null?"-":p.cyl_maks)+"</td><td>"+p.pasokan+"</td><td>"+p.status_data+"</td></tr>"}).join(""):"";
+}
+function baca(f){var rd=new FileReader();rd.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:"array"});tampil(proses(wb))}catch(x){tampil({E:["Gagal membaca file: "+x.message],W:[],data:null})}};rd.readAsArrayBuffer(f)}
+var drop=document.getElementById("drop"),fi=document.getElementById("file");
+drop.onclick=function(){fi.click()};fi.onchange=function(){if(fi.files[0])baca(fi.files[0])};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add("over")};drop.ondragleave=function(){drop.classList.remove("over")};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove("over");if(e.dataTransfer.files[0])baca(e.dataTransfer.files[0])};
+document.getElementById("unduh").onclick=function(){if(!out)return;var b=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="katalog.json";a.click()};
+window.__proses=proses;
+</script></div></body></html>

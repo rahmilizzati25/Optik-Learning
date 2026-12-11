@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Pemilihan Lensa</title><link rel="stylesheet" href="../assets/css/modul.css">
+<style>
+.om-modul .wrap{max-width:1100px;margin:0 auto;padding:16px}
+.om-modul .grid{display:grid;grid-template-columns:340px 1fr;gap:16px}
+@media(max-width:900px){.om-modul .grid{grid-template-columns:1fr}}
+.om-modul .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.om-modul .panel h2{margin:.1rem 0 .6rem;font-size:1.05rem;color:var(--accent)}
+.om-modul label{display:block;font-size:.8rem;color:var(--muted);margin-top:6px}
+.om-modul input,.om-modul select{font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.om-modul .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.om-modul .row2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.om-modul .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.om-modul button.b{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;margin:4px 4px 0 0}
+.om-modul button.b.sec{background:transparent;color:var(--accent)}
+.om-modul .steps{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:var(--accent-soft);border-radius:8px;padding:10px;line-height:1.55}
+.om-modul .ok{color:var(--ok);font-weight:600}.om-modul .no{color:var(--sulit)}
+.om-modul .pk{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.75rem;background:var(--accent);color:var(--on-accent)}
+.om-modul .tag{font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--catatan-bg);border:1px solid var(--catatan-bd)}
+.om-modul td small{color:var(--muted)}
+</style></head>
+<body><script src="../assets/js/nav.js"></script><div class="om-modul" id="app"><div class="wrap">
+<h1>Simulasi Pemilihan Lensa</h1>
+<p class="sub">Masukkan resep dan ukuran frame, atau buat pasien acak. Mesin memeriksa katalog dan menjelaskan langkahnya. <span id="stKat" class="tag">memuat katalog…</span></p>
+<div class="grid"><div>
+<div class="panel"><h2>Pasien acak</h2><div class="row3"><button class="b" data-lv="mudah">Mudah</button><button class="b" data-lv="sedang">Sedang</button><button class="b" data-lv="sulit">Sulit</button></div>
+<label><input type="checkbox" id="latihan" style="width:auto"> Mode latihan (sembunyikan penyelesaian)</label></div>
+<div class="panel"><h2>Resep</h2>
+<div class="row4"><div><label>OD SPH</label><input id="odS" type="number" step="0.25"></div><div><label>CYL</label><input id="odC" type="number" step="0.25"></div><div><label>AXIS</label><input id="odA" type="number" step="1"></div><div></div></div>
+<div class="row4"><div><label>OS SPH</label><input id="osS" type="number" step="0.25"></div><div><label>CYL</label><input id="osC" type="number" step="0.25"></div><div><label>AXIS</label><input id="osA" type="number" step="1"></div><div></div></div>
+<div class="row3"><div><label>Tipe lensa</label><select id="tipe"><option>SV</option><option>Bifocal</option><option>Progresif</option></select></div><div><label>ADD</label><input id="add" type="number" step="0.25"></div><div><label>Tinggi fitting (mm)</label><input id="fit" type="number"></div></div></div>
+<div class="panel"><h2>Ukuran</h2><div class="row3"><div><label>PD pasien</label><input id="PD" type="number" step="0.5"></div><div><label>A</label><input id="A" type="number"></div><div><label>DBL</label><input id="DBL" type="number"></div></div>
+<div class="row3"><div><label>ED</label><input id="ED" type="number"></div><div><label>B</label><input id="B" type="number"></div><div></div></div>
+<button class="b" id="hitung">Hitung</button><button class="b sec" id="muat">Muat katalog.json lain…</button><input type="file" id="berkas" accept=".json" hidden></div>
+</div><div id="hasil"><div class="panel">Pilih pasien acak atau isi data, lalu tekan Hitung.</div></div></div></div></div>
+<script src="../assets/js/simulasi.js"></script>
+<script>
+var KAT=null,CUR=null,$=function(i){return document.getElementById(i)};
+function setKat(d){KAT=d;var s=d.produk.filter(function(p){return p.status_data!=="Resmi"}).length;$("stKat").textContent=d.jumlah_produk+" produk"+(s?" ("+s+" simulasi)":" (resmi)")}
+fetch("../data/katalog/katalog.json").then(function(r){return r.json()}).then(setKat).catch(function(){$("stKat").textContent="katalog.json belum termuat (gunakan 'Muat katalog.json lain')"});
+$("muat").onclick=function(){$("berkas").click()};
+$("berkas").onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(x){try{setKat(JSON.parse(x.target.result))}catch(er){alert("File tidak valid")}};rd.readAsText(f)};
+function isi(p){$("odS").value=p.od.sph;$("odC").value=p.od.cyl;$("odA").value=p.od.axis;$("osS").value=p.os.sph;$("osC").value=p.os.cyl;$("osA").value=p.os.axis;
+ $("tipe").value=p.tipe;$("add").value=isNaN(p.add)?"":p.add;$("fit").value=isNaN(p.fit)?"":p.fit;$("PD").value=p.PD;$("A").value=p.A;$("DBL").value=p.DBL;$("ED").value=p.ED;$("B").value=p.B}
+function baca(){var n=function(i){return parseFloat($(i).value)};
+ return {od:{sph:n("odS"),cyl:n("odC")||0,axis:n("odA")||0},os:{sph:n("osS"),cyl:n("osC")||0,axis:n("osA")||0},tipe:$("tipe").value,add:n("add"),fit:n("fit"),PD:n("PD"),A:n("A"),DBL:n("DBL"),ED:n("ED"),B:n("B")}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(res,inp){
+ var latih=$("latihan").checked,h="";
+ h+='<div class="panel"><h2>Ringkasan</h2><table><tr><th></th><th>Resep (minus-cyl)</th><th>SE</th><th>S+C</th><th>Meridian terkuat</th></tr>'+
+ [["OD",res.od,res.seR],["OS",res.os,res.seL]].map(function(x){var e=x[1];return "<tr><td>"+x[0]+"</td><td>"+Simulasi.f2(e.sph)+" "+Simulasi.f2(e.cyl)+" x "+e.axis+"</td><td>"+Simulasi.f2(x[2])+"</td><td>"+Simulasi.f2(e.sph+e.cyl)+"</td><td>"+Simulasi.f2(Math.abs(e.sph)>=Math.abs(e.sph+e.cyl)?e.sph:e.sph+e.cyl)+"</td></tr>"}).join("")+
+ '</table><p>Frame PD <b>'+res.fpd+'</b> mm; decentration <b>'+res.dec+'</b> mm per mata; MBS <b>'+res.mbs+'</b> mm; selisih SE <b>'+res.diff.toFixed(2)+'</b> D.</p></div>';
+ if(latih){
+  h+='<div class="panel"><h2>Jawab dulu</h2><div class="row2"><div><label>Indeks menurut pedoman</label><select id="jI"><option value="1.50">1.50 / 1.53</option><option value="1.60">1.60</option><option value="1.67">1.67 atau lebih</option></select></div>'+
+  '<div><label>Decentration per mata (mm, + = hidung)</label><input id="jD" type="number" step="0.5"></div><div><label>Diameter lensa bulat (mm)</label><select id="jM"><option>65</option><option>70</option><option>75</option><option value="0">Tidak cukup</option></select></div>'+
+  '<div><label>Paket Seimbang</label><select id="jS"><option>Stok (precal)</option><option>Rx (pesan khusus)</option><option>Tidak tersedia</option></select></div></div><button class="b" id="cek">Periksa jawaban</button><div id="umpan"></div></div>';
+ }
+ var P=res.paket,det='<div class="panel"><h2>Paket yang disarankan</h2>';
+ if(!P.seimbang)det+='<p class="no">Tidak ada produk yang bisa melayani kedua mata.</p>';else{
+  det+='<table><tr><th>Paket</th><th>Produk</th><th>Indeks</th><th>Pasokan</th><th>Lensa bulat</th><th>Perkiraan tebal '+P.seimbang.tebalLabel+'</th></tr>';
+  [["Hemat",P.hemat],["Seimbang",P.seimbang],["Premium",P.premium]].forEach(function(x){var q=x[1];det+=q?"<tr><td><span class='pk'>"+x[0]+"</span></td><td>"+esc(q.p.nama)+"<br><small>"+esc(q.p.seri)+" "+esc(q.p.desain)+"</small></td><td>"+q.p.indeks.toFixed(2)+"</td><td>"+q.status+"</td><td>"+(q.dia?q.dia+" mm":"-")+"</td><td>"+q.tebal.toFixed(1)+" mm</td></tr>":"<tr><td><span class='pk'>"+x[0]+"</span></td><td colspan=5><small>tidak ada pilihan pada tingkat ini</small></td></tr>"});
+  det+='</table>'}
+ det+='<h3>Semua produk '+inp.tipe+' di katalog</h3><div class="tabel-wrap"><table><tr><th>Produk</th><th>Indeks</th><th>Status</th><th>Alasan jika tidak cocok</th></tr>'+res.hasil.map(function(x){return "<tr><td>"+esc(x.p.nama)+"</td><td>"+x.p.indeks.toFixed(2)+"</td><td class='"+(x.status==="Tidak tersedia"?"no":"ok")+"'>"+x.status+"</td><td><small>"+(x.why.map(esc).join("; ")||"-")+"</small></td></tr>"}).join("")+'</table></div></div>';
+ var pen='<div class="panel"><h2>Penjelasan langkah demi langkah</h2><div class="steps">'+esc(res.langkah.join("\n"))+'</div></div>';
+ if(latih){h+='<div id="solusi" style="display:none">'+det+pen+'</div><p><button class="b sec" id="tampil">Tampilkan penyelesaian</button></p>'}else h+=det+pen;
+ $("hasil").innerHTML=h;
+ if(latih){$("tampil").onclick=function(){$("solusi").style.display="block";$("tampil").style.display="none"};
+  $("cek").onclick=function(){var ok=[],q=[];
+   var tI=res.ped.n>=1.67?"1.67":res.ped.n.toFixed(2);q.push(["Indeks",$("jI").value===tI,"pedoman: "+res.ped.label]);
+   q.push(["Decentration",Math.abs(parseFloat($("jD").value)-res.dec)<0.01,"benar: "+res.dec+" mm"]);
+   var mb=res.mbs<=65?65:res.mbs<=70?70:res.mbs<=75?75:0;q.push(["Diameter",parseInt($("jM").value)===mb,"MBS "+res.mbs+" mm, diameter standar "+(mb||"lebih dari 75")]);
+   q.push(["Paket Seimbang",P.seimbang?$("jS").value===P.seimbang.status:$("jS").value==="Tidak tersedia","benar: "+(P.seimbang?P.seimbang.status:"Tidak tersedia")]);
+   $("umpan").innerHTML="<ul>"+q.map(function(x){return "<li class='"+(x[1]?"ok":"no")+"'>"+x[0]+": "+(x[1]?"benar":"belum tepat")+" <small>("+x[2]+")</small></li>"}).join("")+"</ul>"}}
+}
+function jalan(inp){if(!KAT){alert("Katalog belum termuat");return}
+ var bad=[inp.od.sph,inp.os.sph,inp.PD,inp.A,inp.DBL,inp.ED].some(function(x){return isNaN(x)});if(bad){alert("Lengkapi SPH, PD, A, DBL, dan ED");return}
+ CUR=inp;render(Simulasi.hitung(inp,KAT),inp)}
+$("hitung").onclick=function(){jalan(baca())};
+document.querySelectorAll("[data-lv]").forEach(function(b){b.onclick=function(){var p=Simulasi.acak(b.dataset.lv);isi(p);jalan(baca())}});
+$("latihan").onchange=function(){if(CUR)jalan(baca())};
+</script></body></html>
